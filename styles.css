@@ -7,7 +7,8 @@ html,body{height:100%;height:100dvh;background:var(--bg);color:var(--tx);font:50
 h1,h2,h3,.n{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.025em}
 h1{font-size:30px}h2{font-size:20px}h3{font-size:16px}
 button{font-family:inherit;cursor:pointer}
-#app{max-width:430px;height:100%;margin:auto;position:relative;overflow:hidden;display:flex;flex-direction:column}
+#app{position:fixed;top:0;bottom:0;left:0;right:0;width:100%;max-width:430px;margin:0 auto;overflow:hidden;display:flex;flex-direction:column}
+#app::before{content:"";position:absolute;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#0B0B14;z-index:5;pointer-events:none}
 main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:none;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right)) 56px max(16px,env(safe-area-inset-left));scrollbar-width:none}
 main::-webkit-scrollbar,.sheet>div::-webkit-scrollbar,.hs::-webkit-scrollbar,.scr::-webkit-scrollbar{display:none}
 .row{display:flex;align-items:center;gap:12px}.sp{justify-content:space-between}.mu{color:var(--mu);font-size:13px}.up{color:var(--in)}.dn{color:var(--ex)}
@@ -56,8 +57,8 @@ input,select,textarea{-webkit-user-select:text;user-select:text;width:100%;backg
 .cols i{display:block;border-radius:10px 10px 4px 4px;background:var(--pr);margin-bottom:6px}
 .dt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dt input{padding:10px}
 /* Tambahan untuk layar baru (gaya sama dengan preview) */
-.toast{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:40;background:var(--c2);border:1px solid var(--bd);border-radius:20px;padding:12px 14px;font-weight:700;transform:translateY(-160%);transition:transform .3s;pointer-events:none}
-.toast.on{transform:none}.toast.err{border-color:var(--ex)}.toast.ok{border-color:var(--in)}
+.toast{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:40;background:var(--c2);border:1px solid var(--bd);border-radius:20px;padding:12px 14px;font-weight:700;transform:translateY(-200%);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility .3s;pointer-events:none}
+.toast.on{transform:none;opacity:1;visibility:visible}.toast.err{border-color:var(--ex)}.toast.ok{border-color:var(--in)}
 .scr{position:absolute;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;overflow:auto;overscroll-behavior:none;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 24px)}
 .dots{display:flex;justify-content:center;gap:14px;margin:18px 0}
 .dots i{width:14px;height:14px;border-radius:50%;background:var(--c2);border:1px solid var(--bd)}.dots i.on{background:var(--in);border-color:var(--in)}

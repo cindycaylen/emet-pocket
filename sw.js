@@ -1,5 +1,5 @@
 // Naikkan nomor versi ini SETIAP kali ada file yang diubah, supaya update ikut terpasang di iPhone.
-const V = 'emet-pocket-v2';
+const V = 'emet-pocket-v3';
 const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.json',
   'js/app.js', 'js/util.js', 'js/i18n.js', 'js/store.js', 'js/emet.js',
