@@ -1,0 +1,16 @@
+{
+  "name": "Emet Pocket",
+  "short_name": "Emet Pocket",
+  "description": "Catatan keuangan pribadi ditemani Emet the CFO",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0B0B14",
+  "background_color": "#0B0B14",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
