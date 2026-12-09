@@ -1,5 +1,5 @@
 // Naikkan nomor versi ini SETIAP kali ada file yang diubah, supaya update ikut terpasang di iPhone.
-const V = 'emet-pocket-v4';
+const V = 'emet-pocket-v5';
 const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.json',
   'js/app.js', 'js/util.js', 'js/i18n.js', 'js/store.js', 'js/emet.js',
@@ -10,8 +10,8 @@ const SHELL = [
 ];
 
 self.addEventListener('install', e => {
-  // File yang belum ada dilewati (tidak menggagalkan instalasi).
-  e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
+  // File yang belum ada dilewati. cache:'reload' = selalu ambil file terbaru dari GitHub, bukan salinan lama.
+  e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
