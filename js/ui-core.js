@@ -12,7 +12,7 @@ addStrings({
   urlLbl: ['Web app URL', 'URL Web app'], connect: ['Connect', 'Hubungkan'],
   badUrl: ['The URL must start with https://script.google.com and end with /exec', 'URL harus diawali https://script.google.com dan berakhiran /exec'],
   notReady: ['Backend is not ready. Run setup() in Apps Script first.', 'Backend belum siap. Jalankan setup() di Apps Script dulu.'],
-  badToken: ['Wrong token', 'Token salah'], connected: ['Connected', 'Terhubung'], noConn: ['Cannot reach the Web app. Check the URL and your internet.', 'Web app tidak terjangkau. Cek URL dan internetmu.']
+  badToken: ['Wrong token', 'Token salah'], notJson: ['The Web app answered with a web page, not data. In Apps Script set "Who has access" to Anyone and deploy again.', 'Web app membalas halaman web, bukan data. Di Apps Script atur "Who has access" ke Anyone lalu Deploy ulang.'], srvErr: ['The backend reported an error: {e}', 'Backend melaporkan error: {e}'], connected: ['Connected', 'Terhubung'], noConn: ['Cannot reach the Web app. Check the URL and your internet.', 'Web app tidak terjangkau. Cek URL dan internetmu.']
 });
 
 export const $ = id => document.getElementById(id);
@@ -48,7 +48,7 @@ export function openSheet(h) { $('shc').innerHTML = h; $('sh').classList.add('on
 export const closeSheet = () => $('sh').classList.remove('on');
 A.close = closeSheet;
 let tt;
-export function toast(m, k = '') { const e = $('toast'); e.textContent = m; e.className = 'toast on ' + k; clearTimeout(tt); tt = setTimeout(() => { e.className = 'toast'; }, 2600); }
+export function toast(m, k = '') { const e = $('toast'); e.textContent = m; e.className = 'toast on ' + k; clearTimeout(tt); tt = setTimeout(() => { e.className = 'toast'; }, k == 'err' ? 6000 : 2600); }
 
 // Satu pendengar untuk semua tombol/input: data-a (klik), data-i (mengetik), data-c (berubah)
 document.addEventListener('click', ev => { if (ev.target.id == 'sh') return closeSheet(); const e = ev.target.closest('[data-a]'); if (e && A[e.dataset.a]) A[e.dataset.a](e, ev); });
@@ -67,13 +67,13 @@ export function showSetup() {
 A.conn = async () => {
   const url = $('su').value.trim(), tk = $('stk').value.trim();
   if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) return toast(t('badUrl'), 'err');
-  try {
-    const r = await S.ping(url, tk);
-    if (!r.ok) throw 0;
-    if (!r.ready) return toast(t('notReady'), 'err');
-    if (!r.authed) return toast(t('badToken'), 'err');
-    S.setCfg({ url, token: tk }); $('setup').remove(); S.startSync(); toast(t('connected'), 'ok');
-  } catch (e) { toast(t('noConn'), 'err'); }
+  let r;
+  try { r = await S.ping(url, tk); }
+  catch (e) { return toast(e instanceof SyntaxError ? t('notJson') : t('noConn') + ' (' + (e.message || e.name) + ')', 'err'); }
+  if (!r.ok) return toast(t('srvErr', { e: r.error }), 'err');
+  if (!r.ready) return toast(t('notReady'), 'err');
+  if (!r.authed) return toast(t('badToken'), 'err');
+  S.setCfg({ url, token: tk }); $('setup').remove(); S.startSync(); toast(t('connected'), 'ok');
 };
 
 // ---- PIN (hash SHA-256 + salt, hanya di perangkat ini) ----
