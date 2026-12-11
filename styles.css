@@ -40,11 +40,11 @@ main::-webkit-scrollbar,.sheet>div::-webkit-scrollbar,.hs::-webkit-scrollbar,.sc
 .bar{height:12px;border-radius:9px;background:var(--c2);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;border-radius:9px}
 .hs{display:flex;gap:10px;overflow-x:auto;margin:12px -16px 0;padding:0 16px;scrollbar-width:none}
 .hs>div{flex:none;width:150px;border-radius:24px;padding:14px;border:1px solid var(--bd);background:var(--card)}
-nav{position:relative;flex:none;z-index:4;background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:space-around;align-items:center;padding:8px max(8px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom,0px) + 4px) max(8px,env(safe-area-inset-left))}
-nav button{background:none;border:0;color:var(--mu);display:grid;gap:3px;justify-items:center;font:700 11px 'Plus Jakarta Sans';padding:6px 8px;min-width:44px;min-height:44px}
+nav{position:relative;flex:none;z-index:4;background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:space-around;align-items:flex-start;padding:13px max(4px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom,0px) + 8px) max(4px,env(safe-area-inset-left))}
+nav button{flex:1;background:none;border:0;color:var(--mu);display:grid;align-content:start;gap:3px;justify-items:center;font:700 11px 'Plus Jakarta Sans';padding:0;min-width:44px;min-height:44px}
 nav button.on{color:var(--pr)}
-nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-nav .fab{width:60px;height:60px;border-radius:22px;background:var(--in);color:#0B0B14;margin-top:-34px;box-shadow:0 8px 22px #3DFFB066;padding:0;place-items:center}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+nav .fab{flex:none;width:58px;height:58px;min-height:0;min-width:0;border-radius:22px;background:var(--in);color:#0B0B14;margin:-18px 11px 0;box-shadow:0 8px 22px #3DFFB066;padding:0;place-items:center;align-content:center}
 .sheet{position:absolute;inset:0;background:#000b;display:none;align-items:flex-end;z-index:6}.sheet.on{display:flex}
 .sheet>div{background:var(--card);width:100%;max-height:92%;overflow:auto;overscroll-behavior:none;border-radius:32px 32px 0 0;padding:22px 18px calc(env(safe-area-inset-bottom,0px) + 22px)}
 input,select,textarea{-webkit-user-select:text;user-select:text;width:100%;background:var(--c2);border:1px solid var(--bd);color:var(--tx);border-radius:16px;padding:14px;font:600 16px 'Plus Jakarta Sans';margin-top:8px;outline:0;min-height:48px;-webkit-appearance:none;appearance:none}
