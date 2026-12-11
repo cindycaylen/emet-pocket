@@ -8,7 +8,7 @@ import { rp, esc, today, ym, dim, fmtDate } from './util.js';
 addStrings({
   budget: ['Monthly budget', 'Budget bulanan'], setBudget: ['Set budget', 'Atur budget'], copyBud: ['Copy from last month', 'Salin dari bulan lalu'], copied: ['{n} budgets copied', '{n} budget disalin'], nothingCopy: ['Nothing to copy', 'Tidak ada yang disalin'],
   goals: ['Savings goals', 'Target tabungan'], newGoal: ['New goal', 'Goal baru'], editGoal: ['Edit goal', 'Ubah goal'], target: ['Target', 'Target'], deadline: ['Deadline (required)', 'Deadline (wajib)'], place: ['Where it is saved (account or free text)', 'Disimpan di mana (akun atau teks bebas)'],
-  perMonth: ['Save per month', 'Setor per bulan'], collected: ['Saved', 'Terkumpul'], depAsk: ['How much did you save?', 'Berapa yang kamu setor?'], needGoal: ['Fill in name, target and deadline', 'Isi nama, target, dan deadline'],
+  perMonth: ['Save per month', 'Setor per bulan'], alreadySaved: ['Already saved so far', 'Sudah terkumpul sampai sekarang'], collected: ['Saved', 'Terkumpul'], depAsk: ['How much did you save?', 'Berapa yang kamu setor?'], needGoal: ['Fill in name, target and deadline', 'Isi nama, target, dan deadline'],
   bills: ['Bills & installments', 'Tagihan & cicilan'], newBill: ['New bill', 'Tagihan baru'], editBill: ['Edit bill', 'Ubah tagihan'], bill: ['Bill', 'Tagihan'], subscription: ['Subscription', 'Langganan'], installment: ['Installment', 'Cicilan'], debt: ['Debt', 'Utang'],
   monthly: ['Monthly', 'Bulanan'], yearly: ['Yearly', 'Tahunan'], due: ['Due', 'Jatuh tempo'], overdue: ['overdue', 'telat bayar'], markPaid: ['Mark paid', 'Sudah bayar'], paidAsk: ['Which account paid it?', 'Dibayar dari akun mana?'], left: ['{n} left', 'sisa {n}'],
   totalM: ['Total months (installment/debt)', 'Total bulan (cicilan/utang)'], paidM: ['Months already paid', 'Bulan sudah dibayar'], remDays: ['Remind me this many days before', 'Ingatkan berapa hari sebelumnya'], category: ['Category', 'Kategori'],
@@ -63,14 +63,14 @@ ${s.need > 0 ? `<div style="margin-top:6px"><b>${t('perMonth')}: ${rp(s.need, l)
   }).join('');
   return sec(t('goals'), rows || `<div class="mu">${t('nothing')}</div>`, `<button class="chip" data-a="newGoal">＋</button>`);
 }
-A.newGoal = () => { ST.G = { id: null, emoji: '🎯', name: '', target: 0, deadline: '', place: '' }; RN.G(); };
-A.editGoal = b => { const g = S.get('Goals', b.dataset.id); ST.G = { id: g.id, emoji: g.emoji, name: g.name, target: g.target, deadline: g.deadline, place: g.place || '' }; RN.G(); };
-RN.G = () => openSheet(`${head(ST.G.id ? t('editGoal') : t('newGoal'))}${fi('G', 'emoji', 'Emoji')}${fi('G', 'name', t('name'))}${fi('G', 'target', 'Rp ' + t('target'), { n: 1 })}<div class="mu" style="margin-top:8px">${t('deadline')}</div>${fi('G', 'deadline', '', { type: 'date' })}
+A.newGoal = () => { ST.G = { id: null, emoji: '🎯', name: '', target: 0, start_amount: 0, deadline: '', place: '' }; RN.G(); };
+A.editGoal = b => { const g = S.get('Goals', b.dataset.id); ST.G = { id: g.id, emoji: g.emoji, name: g.name, target: g.target, start_amount: g.start_amount || 0, deadline: g.deadline, place: g.place || '' }; RN.G(); };
+RN.G = () => openSheet(`${head(ST.G.id ? t('editGoal') : t('newGoal'))}${fi('G', 'emoji', 'Emoji')}${fi('G', 'name', t('name'))}${fi('G', 'target', 'Rp ' + t('target'), { n: 1 })}<div class="mu" style="margin-top:8px">${t('alreadySaved')}</div>${fi('G', 'start_amount', 'Rp 0', { n: 1 })}<div class="mu" style="margin-top:8px">${t('deadline')}</div>${fi('G', 'deadline', '', { type: 'date' })}
 <div class="mu" style="margin-top:8px">📍 ${t('place')}</div>${fi('G', 'place', 'Bibit, Bareksa, Bank Jago…')}${fc('G', 'place', E.accounts().map(a => [a.id, esc(a.name)]))}
 <button class="btn" data-a="saveGoal">${t('save')}</button>${ST.G.id ? `<button class="btn d" data-a="delGoal">${t('del')}</button>` : ''}`);
 A.saveGoal = async () => {
   const g = ST.G; if (!g.name.trim() || !g.target || !g.deadline) return toast(t('needGoal'), 'err');
-  await S.save('Goals', { id: g.id, name: g.name.trim(), emoji: lastG(g.emoji) || '🎯', target: g.target, deadline: g.deadline, place: g.place.trim() }); closeSheet(); toast(t('saved'), 'ok');
+  await S.save('Goals', { id: g.id, name: g.name.trim(), emoji: lastG(g.emoji) || '🎯', target: g.target, start_amount: g.start_amount || 0, deadline: g.deadline, place: g.place.trim() }); closeSheet(); toast(t('saved'), 'ok');
 };
 A.delGoal = () => ask(t('delIt'), async () => { await S.del('Goals', ST.G.id); closeSheet(); toast(t('deleted')); });
 A.doneSave = b => { const g = S.get('Goals', b.dataset.id); ST.D = { goal: g.id, amount: E.goalStat(g).need, account_id: (E.accounts()[0] || {}).id || '' }; RN.D(); };

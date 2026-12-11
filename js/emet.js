@@ -63,7 +63,7 @@ export function mood() {   // dari budget bulan berjalan
 }
 
 export function goalStat(g) {   // setoran per bulan = (target - terkumpul) / sisa bulan, naik ke kelipatan Rp 1.000
-  const dep = S.all('GoalDeposits').filter(d => d.goal_id == g.id), got = dep.reduce((s, d) => s + num(d.amount), 0), mk = ym();
+  const dep = S.all('GoalDeposits').filter(d => d.goal_id == g.id), got = num(g.start_amount) + dep.reduce((s, d) => s + num(d.amount), 0), mk = ym();   // terkumpul = tabungan awal + setoran
   const ml = Math.max(1, Math.ceil((new Date(g.deadline + 'T00:00:00') - new Date(today() + 'T00:00:00')) / 2629800000));
   return { got, thisM: dep.some(d => d.date && d.date.startsWith(mk)), ml, need: Math.max(0, Math.ceil((num(g.target) - got) / ml / 1000) * 1000) };
 }
